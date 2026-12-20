@@ -32,8 +32,8 @@ pkg install proot wget git -y
 ### 2. Run the Installer
 Clone this repository and run the installation script:
 ```bash
-git clone https://github.com/qapdex-maker/ubuntu-termux.git
-cd ubuntu-termux
+git clone https://github.com/qapdex-maker/Termux-Ubuntu-LTS.git
+cd Termux-Ubuntu-LTS
 chmod +x install.sh
 ./install.sh
 ```
@@ -74,7 +74,7 @@ echo "command+=\" -b /path/to/android/dir:/root/dir\"" > ubuntu-binds/my_custom_
 ### 1. Performance-Tuned Extraction Pipeline (Decompression Pipelining)
 In non-root Linux emulation on Android, `proot` utilizes `ptrace` to intercept and translate system calls. This results in heavy performance penalties for CPU-intensive commands.
 
-In classic installer scripts, extracting the rootfs archive inside `proot` via `tar -zxf` is incredibly slow. To bypass this bottleneck, `ubuntu-termux` splits decompression from the `proot` wrapper:
+In classic installer scripts, extracting the rootfs archive inside `proot` via `tar -zxf` is incredibly slow. To bypass this bottleneck, `Termux-Ubuntu-LTS` splits decompression from the `proot` wrapper:
 1. Decompression is performed natively outside of PRoot using `gzip -dc`.
 2. The decompressed tar stream is piped directly into `proot --link2symlink tar -xf -`.
 
