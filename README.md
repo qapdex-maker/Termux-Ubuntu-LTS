@@ -47,7 +47,7 @@ Once the installation completes, start your Ubuntu session by running:
 ```bash
 ./startubuntu.sh
 ```
-You will be logged in immediately as the `root` user!
+You will be logged in immediately as the `root` user.
 
 ---
 
